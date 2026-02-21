@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KLAIM HADIAH | SOES WADIDAW</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card: #1e293b;
+            --primary: #3b82f6;
+            --success: #10b981;
+            --error: #f43f5e;
+            --text: #f8fafc;
+            --text-dim: #94a3b8;
+        }
+
+        body { 
+            background: var(--bg); 
+            color: var(--text); 
+            font-family: 'Inter', sans-serif; 
+            margin: 0; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            height: 100vh; 
+            overflow: hidden;
+        }
+
+        .container {
+            background: var(--card);
+            width: 90%;
+            max-width: 400px;
+            padding: 2.5rem 1.5rem;
+            border-radius: 2rem;
+            border: 1px solid #334155;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+
+        .logo { font-size: 1.6rem; font-weight: 900; margin-bottom: 0.5rem; letter-spacing: -1px; }
+        .logo span { color: #fbbf24; }
+        
+        p { color: var(--text-dim); font-size: 0.9rem; margin-bottom: 2rem; }
+
+        .input-box {
+            background: #334155;
+            border: 2px solid #475569;
+            border-radius: 1rem;
+            padding: 1rem;
+            width: 100%;
+            box-sizing: border-box;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-align: center;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            transition: 0.3s;
+        }
+
+        .input-box:focus { outline: none; border-color: var(--primary); background: #3d4e63; }
+
+        .btn-check {
+            background: var(--primary);
+            color: white;
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 1rem;
+            font-weight: 800;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-check:hover { background: #2563eb; transform: translateY(-2px); }
+        .btn-check:disabled { background: #475569; cursor: not-allowed; }
+
+        #status { margin-top: 1.5rem; font-weight: 700; font-size: 0.9rem; min-height: 24px; }
+
+        .btn-claim {
+            display: none;
+            background: var(--success);
+            color: white;
+            text-decoration: none;
+            padding: 1rem;
+            border-radius: 1rem;
+            font-weight: 900;
+            margin-top: 1rem;
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .footer { margin-top: 2rem; font-size: 0.7rem; color: #475569; font-weight: 600; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="logo">🥨 SOES <span>WADIDAW</span></div>
+        <p>Input kode unik dari dalam kemasan</p>
+
+        <input type="text" id="kodeInput" class="input-box" placeholder="KMS-XXXX" maxlength="15" autocomplete="off">
+        <button id="btnAction" class="btn-check" onclick="prosesVerifikasi()">VERIFIKASI KODE</button>
+
+        <div id="status"></div>
+        <a id="linkHadiah" href="#" class="btn-claim" target="_blank">AMBIL SALDO SEKARANG 💰</a>
+
+        <div class="footer">
+            ENCRYPTED BY WADIDAW TECH 2026<br>
+            VERSI 2.1 (ANTI-INTIP)
+        </div>
+    </div>
+
+    <script>
+        // Fungsi dibungkus biar ga bisa diakses via console
+        (function() {
+            const dbHadiah = {
+                // Format: 'KODE': 'LINK_BASE64'
+                'WADIDAW01': 'aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS9zZWFyY2g/c2NhX2Vzdj05NTgyMzRmNDk4NmRkYzc5JnN4c3JmPUFOYkwtbjRiVVNsZUtla0Y0ZEhRMVdsX09leDhpRUo0Mmc6MTc3MTcwMjQ0NDk4NSZ1ZG09MiZmYnM9QURjX2wtWmZJUHp2NDVOSGtwbUV4MXV2QXkxWTBqU2wxaHgzWGttbzJscHVuRHFJdHZtT2RTT2l0N211SVhac1h2cExCZEhwYXJjcEp3QkpQWnZ3VUppdGxVU0FBT2JCRVJDTGo1QjFHX1plX3VUTlo5NWFJM0NwVVZyeHBYRjZENnZkMTJwcFhJdktnVlpGWnlldHVZbVZXTllpYlRaSHRLemRPRi13QVdudWswVWdmdXpjd2RlYk43cjE1c1VUeVJ2Sk9fS1k1OXYydXdBVzVtOXBVbVBmRHBvNk5hWWRpZyZxPWZvdG8rbW9ueWV0JnNhPVgmc3FpPTImdmVkPTJhaFVLRXdqRi1ZWDNxZXVTQXhVTTRUZ0dIZW1VRVN3UXRLZ0xlZ1FJRkJBQiZiaXc9MTM2NiZiaWg9NjM1JmRwcj0xI3ZoaWQ9MmtHU3VuYjhkZnRLX00mdnNzaWQ9bW9zYWlj',
+                'KMS-JACKPOT': 'aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS9zZWFyY2g/c2NhX2Vzdj05NTgyMzRmNDk4NmRkYzc5JnN4c3JmPUFOYkwtbjRiVVNsZUtla0Y0ZEhRMVdsX09leDhpRUo0Mmc6MTc3MTcwMjQ0NDk4NSZ1ZG09MiZmYnM9QURjX2wtWmZJUHp2NDVOSGtwbUV4MXV2QXkxWTBqU2wxaHgzWGttbzJscHVuRHFJdHZtT2RTT2l0N211SVhac1h2cExCZEhwYXJjcEp3QkpQWnZ3VUppdGxVU0FBT2JCRVJDTGo1QjFHX1plX3VUTlo5NWFJM0NwVVZyeHBYRjZENnZkMTJwcFhJdktnVlpGWnlldHVZbVZXTllpYlRaSHRLemRPRi13QVdudWswVWdmdXpjd2RlYk43cjE1c1VUeVJ2Sk9fS1k1OXYydXdBVzVtOXBVbVBmRHBvNk5hWWRpZyZxPWZvdG8rbW9ueWV0JnNhPVgmc3FpPTImdmVkPTJhaFVLRXdqRi1ZWDNxZXVTQXhVTTRUZ0dIZW1VRVN3UXRLZ0xlZ1FJRkJBQiZiaXc9MTM2NiZiaWg9NjM1JmRwcj0xI3ZoaWQ9MmtHU3VuYjhkZnRLX00mdnNzaWQ9bW9zYWlj',
+                'SOES-MANTAP': 'aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS9zZWFyY2g/c2NhX2Vzdj05NTgyMzRmNDk4NmRkYzc5JnN4c3JmPUFOYkwtbjRiVVNsZUtla0Y0ZEhRMVdsX09leDhpRUo0Mmc6MTc3MTcwMjQ0NDk4NSZ1ZG09MiZmYnM9QURjX2wtWmZJUHp2NDVOSGtwbUV4MXV2QXkxWTBqU2wxaHgzWGttbzJscHVuRHFJdHZtT2RTT2l0N211SVhac1h2cExCZEhwYXJjcEp3QkpQWnZ3VUppdGxVU0FBT2JCRVJDTGo1QjFHX1plX3VUTlo5NWFJM0NwVVZyeHBYRjZENnZkMTJwcFhJdktnVlpGWnlldHVZbVZXTllpYlRaSHRLemRPRi13QVdudWswVWdmdXpjd2RlYk43cjE1c1VUeVJ2Sk9fS1k1OXYydXdBVzVtOXBVbVBmRHBvNk5hWWRpZyZxPWZvdG8rbW9ueWV0JnNhPVgmc3FpPTImdmVkPTJhaFVLRXdqRi1ZWDNxZXVTQXhVTTRUZ0dIZW1VRVN3UXRLZ0xlZ1FJRkJBQiZiaXc9MTM2NiZiaWg9NjM1JmRwcj0xI3ZoaWQ9MmtHU3VuYjhkZnRLX00mdnNzaWQ9bW9zYWlj'
+            };
+
+            window.prosesVerifikasi = function() {
+                const input = document.getElementById('kodeInput').value.toUpperCase().trim();
+                const status = document.getElementById('status');
+                const btn = document.getElementById('btnAction');
+                const link = document.getElementById('linkHadiah');
+
+                if (!input) return;
+
+                // Efek Loading biar keren
+                btn.disabled = true;
+                btn.innerText = "MENGECEK DATABASE...";
+                status.innerText = "";
+                link.style.display = "none";
+
+                setTimeout(() => {
+                    if (dbHadiah[input]) {
+                        status.innerText = "✅ KODE VALID! HADIAH DITEMUKAN.";
+                        status.style.color = "#10b981";
+                        link.href = atob(dbHadiah[input]);
+                        link.style.display = "block";
+                        btn.innerText = "VERIFIKASI BERHASIL";
+                    } else {
+                        status.innerText = "❌ KODE SALAH / SUDAH HANGUS";
+                        status.style.color = "#f43f5e";
+                        btn.disabled = false;
+                        btn.innerText = "COBA LAGI";
+                    }
+                }, 1200);
+            };
+        })();
+    </script>
+</body>
+</html>
